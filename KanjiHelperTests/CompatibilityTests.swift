@@ -70,6 +70,8 @@ final class CompatibilityTests: XCTestCase {
         XCTAssertEqual(profile.homeCurrency, .jpy)
         XCTAssertEqual(profile.referenceCurrency, .jpy)
         XCTAssertTrue(profile.customEventTypes.isEmpty)
+        XCTAssertTrue(profile.participantGroups.isEmpty)
+        XCTAssertTrue(profile.eventTemplates.isEmpty)
     }
 
     func testPlanningSavedBeforeCoordinationGetsEmptyDefaults() throws {

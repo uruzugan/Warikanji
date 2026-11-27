@@ -13,6 +13,8 @@ struct EventDetailView: View {
     @State private var isShowingDeleteConfirmation = false
     @State private var isShowingLockConfirmation = false
     @State private var isShowingCalendarEditor = false
+    @State private var eventForNextCreation: Event?
+    @State private var setupSaveKind: EventSetupSaveKind?
     @State private var shareImageItem: ShareImageItem?
 
     private var event: Event? { viewModel.event(for: eventId) }
@@ -76,6 +78,15 @@ struct EventDetailView: View {
         }
         .sheet(isPresented: $isShowingCalendarEditor) {
             CalendarEventEditView(event: event, language: language)
+        }
+        .sheet(item: $eventForNextCreation) { source in
+            EventCreateView(sourceEvent: source)
+                .environmentObject(viewModel)
+                .environmentObject(profileStore)
+        }
+        .sheet(item: $setupSaveKind) { kind in
+            SaveEventSetupView(event: event, kind: kind)
+                .environmentObject(profileStore)
         }
         .sheet(item: $shareImageItem) { item in
             ActivityShareView(activityItems: [item.image])
@@ -141,6 +152,54 @@ struct EventDetailView: View {
             } label: {
                 Label(t("イベントを複製", "Duplicate Event", "复制活动", "複製活動", "이벤트 복제", "Duplicar evento", "Duplicar evento"), systemImage: "plus.square.on.square")
             }
+
+            Button {
+                eventForNextCreation = event
+            } label: {
+                Label(
+                    t(
+                        "同じ設定・メンバーで次回を作る",
+                        "Create Next Event with Same Setup",
+                        "使用相同设置和成员创建下次活动",
+                        "使用相同設定與成員建立下次活動",
+                        "같은 설정과 멤버로 다음 이벤트 만들기",
+                        "Crear el próximo con la misma configuración",
+                        "Criar o próximo com a mesma configuração"
+                    ),
+                    systemImage: "calendar.badge.plus"
+                )
+            }
+
+            Button {
+                setupSaveKind = .template
+            } label: {
+                Label(
+                    t(
+                        "テンプレートとして保存", "Save as Template",
+                        "保存为模板", "儲存為範本", "템플릿으로 저장",
+                        "Guardar como plantilla", "Salvar como modelo"
+                    ),
+                    systemImage: "square.on.square"
+                )
+            }
+
+            Button {
+                setupSaveKind = .participantGroup
+            } label: {
+                Label(
+                    t(
+                        "メンバーを固定グループとして保存",
+                        "Save Members as Group",
+                        "将成员保存为固定群组",
+                        "將成員儲存為固定群組",
+                        "멤버를 그룹으로 저장",
+                        "Guardar miembros como grupo",
+                        "Salvar membros como grupo"
+                    ),
+                    systemImage: "person.3.fill"
+                )
+            }
+            .disabled(!event.participants.contains { $0.hasCustomName })
 
             Button {
                 lifecycleStore.setArchived(!isArchived, for: event.id)

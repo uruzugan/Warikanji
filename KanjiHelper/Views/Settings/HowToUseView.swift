@@ -96,6 +96,16 @@ struct HowToUseView: View {
             ]
         ),
         Guide(
+            id: "reusable-setups", symbol: "square.on.square",
+            title: t("次回イベント・再利用設定", "Next Event & Reusable Setups", "下次活动与复用设置", "下次活動與重複使用設定", "다음 이벤트·재사용 설정", "Próximo evento y ajustes reutilizables", "Próximo evento e configurações reutilizáveis"),
+            subtitle: t("いつもの設定とメンバーをすぐ反映", "Reuse settings and members quickly", "快速复用常用设置和成员", "快速重複使用常用設定與成員", "자주 쓰는 설정과 멤버를 빠르게 적용", "Reutiliza ajustes y miembros rápidamente", "Reutilize configurações e membros rapidamente"),
+            steps: [
+                t("イベント詳細の「…」から、同じ設定とメンバーで次回イベントを作成できます。費用・支払い状況・レシートは引き継ぎません。", "From the event “…” menu, create the next event with the same settings and members. Expenses, payments, and receipts are not carried over.", "可从活动详情的“…”中使用相同设置和成员创建下次活动，不会继承费用、付款状态和收据。", "可從活動詳情的「…」中使用相同設定與成員建立下次活動，不會帶入費用、付款狀態與收據。", "이벤트 상세의 '…'에서 같은 설정과 멤버로 다음 이벤트를 만들 수 있습니다. 비용, 결제 상태, 영수증은 이어받지 않습니다.", "Desde «…» en el evento, crea el siguiente con los mismos ajustes y miembros. No se copian gastos, pagos ni recibos.", "No menu '…' do evento, crie o próximo com as mesmas configurações e membros. Despesas, pagamentos e recibos não são copiados."),
+                t("よく使うイベント設定はテンプレート、よく集まるメンバーは固定グループとして保存できます。", "Save frequently used event settings as a template and frequent members as a saved group.", "可将常用活动设置保存为模板，将常聚成员保存为固定群组。", "可將常用活動設定儲存為範本，將常聚成員儲存為固定群組。", "자주 쓰는 이벤트 설정은 템플릿으로, 자주 모이는 멤버는 저장 그룹으로 보관할 수 있습니다.", "Guarda los ajustes frecuentes como plantilla y los miembros habituales como grupo.", "Salve configurações frequentes como modelo e membros habituais como grupo."),
+                t("新規イベント画面でテンプレートや固定グループを選べます。管理は設定の「グループ・テンプレート」から行えます。", "Choose a template or saved group on the new event screen. Manage them under Groups & Templates in Settings.", "可在新建活动页面选择模板或固定群组，并在设置的“群组与模板”中管理。", "可在新增活動畫面選擇範本或固定群組，並在設定的「群組與範本」中管理。", "새 이벤트 화면에서 템플릿이나 저장 그룹을 선택할 수 있으며 설정의 그룹·템플릿에서 관리할 수 있습니다.", "Elige una plantilla o grupo al crear el evento y adminístralos en Grupos y plantillas, dentro de Ajustes.", "Escolha um modelo ou grupo ao criar o evento e gerencie em Grupos e modelos, nos Ajustes.")
+            ]
+        ),
+        Guide(
             id: "receipts", symbol: "receipt.fill",
             title: t("レシート読み取り・写真", "Receipt Scan & Photos", "收据识别与照片", "收據辨識與照片", "영수증 인식 및 사진", "Lectura y fotos de recibos", "Leitura e fotos de recibos"),
             subtitle: t("レシートから費用を自動入力", "Fill expenses from a receipt", "从收据自动填写费用", "從收據自動填寫費用", "영수증에서 비용 자동 입력", "Rellena gastos desde un recibo", "Preencha despesas pelo recibo"),

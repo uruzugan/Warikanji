@@ -131,6 +131,37 @@ final class BackupService {
                               in: .whitespacesAndNewlines
                           ).isEmpty
                       }
+                      && Set($0.participantGroups.map(\.id)).count
+                          == $0.participantGroups.count
+                      && $0.participantGroups.allSatisfy { group in
+                          !group.name.trimmingCharacters(
+                              in: .whitespacesAndNewlines
+                          ).isEmpty
+                              && !group.members.isEmpty
+                              && Set(group.members.map(\.id)).count
+                                  == group.members.count
+                              && group.members.allSatisfy {
+                                  !$0.name.trimmingCharacters(
+                                      in: .whitespacesAndNewlines
+                                  ).isEmpty
+                              }
+                      }
+                      && Set($0.eventTemplates.map(\.id)).count
+                          == $0.eventTemplates.count
+                      && $0.eventTemplates.allSatisfy { template in
+                          !template.name.trimmingCharacters(
+                              in: .whitespacesAndNewlines
+                          ).isEmpty
+                              && (template.eventType != .custom
+                                  || template.customEventType.map {
+                                      !$0.name.trimmingCharacters(
+                                          in: .whitespacesAndNewlines
+                                      ).isEmpty
+                                          && CustomEventTypeDefinition
+                                              .allowedSymbolNames
+                                              .contains($0.symbolName)
+                                  } == true)
+                      }
               }),
               archive.profileEvents.count == archive.profiles.count,
               Set(archive.profileEvents.map(\.profileId)) == Set(profileIds) else {

@@ -240,6 +240,159 @@ struct EventTypePickerCard: View {
     }
 }
 
+struct EventReusePickerCard: View {
+    let templates: [EventTemplateDefinition]
+    let groups: [SavedParticipantGroup]
+    let selectedTemplateName: String?
+    let selectedGroupName: String?
+    let language: AppLanguage
+    let applyTemplate: (EventTemplateDefinition) -> Void
+    let applyGroup: (SavedParticipantGroup) -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 3) {
+                EventSectionTitle(
+                    title: t(
+                        "保存済み設定を使う", "Use Saved Setup", "使用已保存设置",
+                        "使用已儲存設定", "저장된 설정 사용", "Usar configuración guardada",
+                        "Usar configuração salva"
+                    ),
+                    symbol: "arrow.triangle.2.circlepath"
+                )
+                Text(
+                    t(
+                        "テンプレートと固定グループは別々に選べます。",
+                        "Templates and saved groups can be applied separately.",
+                        "模板和固定群组可分别应用。",
+                        "範本與固定群組可分別套用。",
+                        "템플릿과 저장된 그룹을 따로 적용할 수 있습니다.",
+                        "Las plantillas y los grupos se aplican por separado.",
+                        "Modelos e grupos podem ser aplicados separadamente."
+                    )
+                )
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            }
+
+            Menu {
+                if templates.isEmpty {
+                    Text(
+                        t(
+                            "テンプレートはありません", "No Templates", "暂无模板",
+                            "尚無範本", "템플릿이 없습니다", "No hay plantillas",
+                            "Não há modelos"
+                        )
+                    )
+                } else {
+                    ForEach(templates) { template in
+                        Button {
+                            applyTemplate(template)
+                        } label: {
+                            Label(template.name, systemImage: template.symbolName)
+                        }
+                    }
+                }
+            } label: {
+                selectionRow(
+                    title: t(
+                        "イベントテンプレート", "Event Template", "活动模板",
+                        "活動範本", "이벤트 템플릿", "Plantilla de evento",
+                        "Modelo de evento"
+                    ),
+                    value: selectedTemplateName,
+                    symbol: "square.on.square"
+                )
+            }
+            .disabled(templates.isEmpty)
+
+            Menu {
+                if groups.isEmpty {
+                    Text(
+                        t(
+                            "固定グループはありません", "No Saved Groups", "暂无固定群组",
+                            "尚無固定群組", "저장된 그룹이 없습니다", "No hay grupos",
+                            "Não há grupos"
+                        )
+                    )
+                } else {
+                    ForEach(groups) { group in
+                        Button {
+                            applyGroup(group)
+                        } label: {
+                            Label(group.name, systemImage: group.symbolName)
+                        }
+                    }
+                }
+            } label: {
+                selectionRow(
+                    title: t(
+                        "固定グループ", "Saved Group", "固定群组", "固定群組",
+                        "저장된 그룹", "Grupo guardado", "Grupo salvo"
+                    ),
+                    value: selectedGroupName,
+                    symbol: "person.3.fill"
+                )
+            }
+            .disabled(groups.isEmpty)
+
+            NavigationLink {
+                ReusableEventSetupsView()
+            } label: {
+                Label(
+                    t(
+                        "再利用設定を管理", "Manage Saved Setups", "管理可复用设置",
+                        "管理可重複使用設定", "재사용 설정 관리",
+                        "Gestionar configuraciones", "Gerenciar configurações"
+                    ),
+                    systemImage: "gearshape.fill"
+                )
+                .font(.subheadline.bold())
+            }
+        }
+        .appCard()
+    }
+
+    private func selectionRow(
+        title: String,
+        value: String?,
+        symbol: String
+    ) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: symbol)
+                .foregroundStyle(AppTheme.primary)
+                .frame(width: 28)
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.subheadline.bold())
+                Text(
+                    value ?? t(
+                        "選択", "Choose", "选择", "選擇", "선택", "Elegir", "Escolher"
+                    )
+                )
+                .font(.caption)
+                .foregroundStyle(value == nil ? .secondary : AppTheme.primary)
+            }
+
+            Spacer()
+            Image(systemName: "chevron.up.chevron.down")
+                .font(.caption.bold())
+                .foregroundStyle(.secondary)
+        }
+        .contentShape(Rectangle())
+    }
+
+    private func t(
+        _ ja: String, _ en: String, _ zhHans: String, _ zhHant: String,
+        _ ko: String, _ es: String, _ pt: String
+    ) -> String {
+        language.text(
+            ja: ja, en: en, zhHans: zhHans, zhHant: zhHant,
+            ko: ko, es: es, pt: pt
+        )
+    }
+}
+
 struct EventParticipantCountCard: View {
     @Binding var participantCount: Int
     let language: AppLanguage

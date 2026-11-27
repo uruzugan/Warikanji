@@ -42,6 +42,14 @@ final class ProfileStore: ObservableObject {
         activeProfile?.customEventTypes ?? []
     }
 
+    var activeParticipantGroups: [SavedParticipantGroup] {
+        activeProfile?.participantGroups ?? []
+    }
+
+    var activeEventTemplates: [EventTemplateDefinition] {
+        activeProfile?.eventTemplates ?? []
+    }
+
     var appName: String {
         activeLanguage.appName
     }
@@ -167,6 +175,92 @@ final class ProfileStore: ObservableObject {
     func deleteCustomEventType(id: UUID) -> Bool {
         updateActiveProfile { profile in
             profile.customEventTypes.removeAll { $0.id == id }
+        }
+    }
+
+    @discardableResult
+    func saveParticipantGroup(_ group: SavedParticipantGroup) -> Bool {
+        let name = group.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let members = group.members.compactMap { member -> SavedGroupMember? in
+            let memberName = member.name.trimmingCharacters(
+                in: .whitespacesAndNewlines
+            )
+            return memberName.isEmpty
+                ? nil
+                : SavedGroupMember(id: member.id, name: memberName)
+        }
+        guard !name.isEmpty, !members.isEmpty else { return false }
+
+        return updateActiveProfile { profile in
+            var saved = group
+            saved.name = name
+            saved.symbolName = SavedParticipantGroup.allowedSymbolNames.contains(
+                saved.symbolName
+            ) ? saved.symbolName : "person.3.fill"
+            saved.members = members
+            saved.updatedAt = Date()
+
+            if let index = profile.participantGroups.firstIndex(where: {
+                $0.id == saved.id
+            }) {
+                saved.createdAt = profile.participantGroups[index].createdAt
+                profile.participantGroups[index] = saved
+            } else {
+                profile.participantGroups.append(saved)
+            }
+            profile.participantGroups.sort {
+                $0.name.localizedStandardCompare($1.name) == .orderedAscending
+            }
+        }
+    }
+
+    @discardableResult
+    func deleteParticipantGroup(id: UUID) -> Bool {
+        updateActiveProfile { profile in
+            profile.participantGroups.removeAll { $0.id == id }
+        }
+    }
+
+    @discardableResult
+    func saveEventTemplate(_ template: EventTemplateDefinition) -> Bool {
+        let name = template.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty,
+              template.eventType != .custom || template.customEventType != nil else {
+            return false
+        }
+
+        return updateActiveProfile { profile in
+            var saved = template
+            saved.name = name
+            saved.defaultTitle = saved.defaultTitle.trimmingCharacters(
+                in: .whitespacesAndNewlines
+            )
+            saved.location = saved.location.trimmingCharacters(
+                in: .whitespacesAndNewlines
+            )
+            saved.memo = saved.memo.trimmingCharacters(in: .whitespacesAndNewlines)
+            saved.expectedParticipantCount = max(1, saved.expectedParticipantCount)
+            saved.durationMinutes = max(0, saved.durationMinutes)
+            saved.updatedAt = Date()
+
+            if let index = profile.eventTemplates.firstIndex(where: {
+                $0.id == saved.id
+            }) {
+                saved.createdAt = profile.eventTemplates[index].createdAt
+                profile.eventTemplates[index] = saved
+            } else {
+                profile.eventTemplates.append(saved)
+            }
+            profile.eventTemplates.sort {
+                $0.name.localizedStandardCompare($1.name) == .orderedAscending
+            }
+        }
+    }
+
+    @discardableResult
+    func deleteEventTemplate(id: UUID) -> Bool {
+        updateActiveProfile { profile in
+            profile.eventTemplates.removeAll { $0.id == id }
         }
     }
 

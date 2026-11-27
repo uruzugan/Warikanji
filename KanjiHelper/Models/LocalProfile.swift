@@ -8,6 +8,8 @@ struct LocalProfile: Identifiable, Codable, Equatable {
     var homeCurrency: AppCurrency
     var referenceCurrency: AppCurrency
     var customEventTypes: [CustomEventTypeDefinition]
+    var participantGroups: [SavedParticipantGroup]
+    var eventTemplates: [EventTemplateDefinition]
 
     init(
         id: UUID = UUID(),
@@ -16,7 +18,9 @@ struct LocalProfile: Identifiable, Codable, Equatable {
         language: AppLanguage = .deviceDefault,
         homeCurrency: AppCurrency? = nil,
         referenceCurrency: AppCurrency? = nil,
-        customEventTypes: [CustomEventTypeDefinition] = []
+        customEventTypes: [CustomEventTypeDefinition] = [],
+        participantGroups: [SavedParticipantGroup] = [],
+        eventTemplates: [EventTemplateDefinition] = []
     ) {
         let defaultCurrency = homeCurrency
             ?? AppCurrency.deviceDefault(for: language)
@@ -29,6 +33,8 @@ struct LocalProfile: Identifiable, Codable, Equatable {
         self.referenceCurrency = referenceCurrency
             ?? defaultCurrency
         self.customEventTypes = customEventTypes
+        self.participantGroups = participantGroups
+        self.eventTemplates = eventTemplates
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -39,6 +45,8 @@ struct LocalProfile: Identifiable, Codable, Equatable {
         case homeCurrency
         case referenceCurrency
         case customEventTypes
+        case participantGroups
+        case eventTemplates
     }
 
     init(from decoder: Decoder) throws {
@@ -84,6 +92,16 @@ struct LocalProfile: Identifiable, Codable, Equatable {
             [CustomEventTypeDefinition].self,
             forKey: .customEventTypes
         ) ?? []
+
+        participantGroups = try container.decodeIfPresent(
+            [SavedParticipantGroup].self,
+            forKey: .participantGroups
+        ) ?? []
+
+        eventTemplates = try container.decodeIfPresent(
+            [EventTemplateDefinition].self,
+            forKey: .eventTemplates
+        ) ?? []
     }
 
     func encode(to encoder: Encoder) throws {
@@ -124,6 +142,16 @@ struct LocalProfile: Identifiable, Codable, Equatable {
         try container.encode(
             customEventTypes,
             forKey: .customEventTypes
+        )
+
+        try container.encode(
+            participantGroups,
+            forKey: .participantGroups
+        )
+
+        try container.encode(
+            eventTemplates,
+            forKey: .eventTemplates
         )
     }
 }

@@ -36,6 +36,7 @@ struct AppSettingsView: View {
                     accountCard
                     generalCard
                     customEventTypesCard
+                    reusableEventSetupsCard
                     backupCard
                     helpCard
                     switchAccountCard
@@ -351,6 +352,60 @@ struct AppSettingsView: View {
                 Text("\(profileStore.activeCustomEventTypes.count)")
                     .font(.subheadline.bold().monospacedDigit())
                     .foregroundStyle(AppTheme.primary)
+
+                Image(systemName: "chevron.right")
+                    .font(.caption.bold())
+                    .foregroundStyle(.tertiary)
+            }
+            .appCard()
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var reusableEventSetupsCard: some View {
+        NavigationLink {
+            ReusableEventSetupsView()
+        } label: {
+            HStack(spacing: 14) {
+                Image(systemName: "arrow.triangle.2.circlepath")
+                    .font(.title2)
+                    .foregroundStyle(.white)
+                    .frame(width: 48, height: 48)
+                    .background(AppTheme.primary.gradient)
+                    .clipShape(RoundedRectangle(cornerRadius: 15))
+
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(
+                        t(
+                            "固定グループとテンプレート", "Groups & Templates",
+                            "固定群组与模板", "固定群組與範本", "그룹 및 템플릿",
+                            "Grupos y plantillas", "Grupos e modelos"
+                        )
+                    )
+                    .font(.headline)
+
+                    Text(
+                        t(
+                            "メンバーとイベント設定を再利用",
+                            "Reuse members and event settings",
+                            "重复使用成员和活动设置",
+                            "重複使用成員與活動設定",
+                            "멤버와 이벤트 설정 재사용",
+                            "Reutiliza miembros y configuraciones",
+                            "Reutilize membros e configurações"
+                        )
+                    )
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                }
+
+                Spacer()
+
+                Text(
+                    "\(profileStore.activeParticipantGroups.count + profileStore.activeEventTemplates.count)"
+                )
+                .font(.subheadline.bold().monospacedDigit())
+                .foregroundStyle(AppTheme.primary)
 
                 Image(systemName: "chevron.right")
                     .font(.caption.bold())

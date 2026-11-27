@@ -771,4 +771,75 @@ final class EventFoundationTests: XCTestCase {
         XCTAssertEqual(definition.symbolName, "star.fill")
     }
 
+    func testReusableEventSetupsRoundTripWithProfile() throws {
+        let group = SavedParticipantGroup(
+            name: "Friends",
+            symbolName: "person.3.fill",
+            members: [
+                SavedGroupMember(name: "A"),
+                SavedGroupMember(name: "B")
+            ]
+        )
+        let template = EventTemplateDefinition(
+            name: "Dinner",
+            defaultTitle: "Friday Dinner",
+            eventType: .meal,
+            location: "Station",
+            memo: "Window seat",
+            currency: .usd,
+            expectedParticipantCount: 4,
+            durationMinutes: 150,
+            features: EventFeatureConfiguration(
+                enabled: [.attendance, .expenseTracking, .settlement]
+            )
+        )
+        let profile = LocalProfile(
+            name: "Owner",
+            participantGroups: [group],
+            eventTemplates: [template]
+        )
+        let data = try JSONEncoder().encode(profile)
+        let restored = try JSONDecoder().decode(LocalProfile.self, from: data)
+
+        XCTAssertEqual(restored.participantGroups, [group])
+        XCTAssertEqual(restored.eventTemplates, [template])
+    }
+
+    func testEventTemplateCapturesReusableSettingsOnly() {
+        let participant = EventParticipant(name: "A")
+        let event = Event(
+            title: "Dinner",
+            date: Date(timeIntervalSince1970: 1_000),
+            endDate: Date(timeIntervalSince1970: 8_200),
+            location: "Cafe",
+            memo: "Near the window",
+            eventType: .meal,
+            currency: .eur,
+            expectedParticipantCount: 3,
+            participants: [participant],
+            expenses: [
+                Expense(title: "Food", amount: 1_000, payerId: participant.id)
+            ]
+        )
+
+        let template = EventTemplateDefinition(event: event, name: "Usual")
+
+        XCTAssertEqual(template.defaultTitle, "Dinner")
+        XCTAssertEqual(template.location, "Cafe")
+        XCTAssertEqual(template.currency, .eur)
+        XCTAssertEqual(template.expectedParticipantCount, 3)
+        XCTAssertEqual(template.durationMinutes, 120)
+        XCTAssertFalse(template.features.enabled.isEmpty)
+    }
+
+    func testSavedGroupRejectsUnsupportedSymbol() {
+        let group = SavedParticipantGroup(
+            name: "Safe",
+            symbolName: "not.a.real.symbol",
+            members: [SavedGroupMember(name: "A")]
+        )
+
+        XCTAssertEqual(group.symbolName, "person.3.fill")
+    }
+
 }
