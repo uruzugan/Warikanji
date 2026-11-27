@@ -80,6 +80,22 @@ struct HomeView: View {
             .searchable(text: $searchText, prompt: searchPrompt)
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
+                    NavigationLink {
+                        EventOverviewView()
+                            .environmentObject(viewModel)
+                            .environmentObject(profileStore)
+                    } label: {
+                        Image(systemName: "chart.bar.xaxis")
+                            .foregroundStyle(AppTheme.primary)
+                    }
+                    .accessibilityLabel(
+                        t(
+                            "年間集計・横断確認", "Annual Summary & Overview",
+                            "年度统计与总览", "年度統計與總覽", "연간 집계·전체 보기",
+                            "Resumen anual", "Resumo anual"
+                        )
+                    )
+
                     Button { isShowingSettings = true } label: {
                         Image(systemName: "gearshape.fill")
                             .foregroundStyle(AppTheme.primary)

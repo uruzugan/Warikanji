@@ -76,6 +76,16 @@ struct HowToUseView: View {
             ]
         ),
         Guide(
+            id: "annual-overview", symbol: "chart.bar.xaxis",
+            title: t("年間集計・横断確認", "Annual Summary & Overview", "年度统计与总览", "年度統計與總覽", "연간 집계·전체 보기", "Resumen anual", "Resumo anual"),
+            subtitle: t("1年分のイベントをまとめて確認", "Review a full year together", "汇总查看全年活动", "彙整查看全年活動", "한 해의 이벤트를 함께 확인", "Revisa todos los eventos del año", "Veja todos os eventos do ano"),
+            steps: [
+                t("ホーム右上の棒グラフから、進行中とアーカイブ済みのイベントをまとめて確認できます。", "Use the bar-chart button at the top of Home to review active and archived events together.", "点击主页右上角的柱状图，可同时查看进行中和已归档的活动。", "點擊首頁右上角的長條圖，可同時查看進行中與已封存的活動。", "홈 오른쪽 위 막대그래프에서 진행 중 및 보관된 이벤트를 함께 확인할 수 있습니다.", "Usa el gráfico de la parte superior de Inicio para ver juntos los eventos activos y archivados.", "Use o gráfico no topo da tela inicial para ver eventos ativos e arquivados juntos."),
+                t("年を切り替えると、イベント数・延べ参加枠・記録費用・精算完了数が表示されます。", "Choose a year to see event count, participant slots, recorded expenses, and settled events.", "选择年份后可查看活动数、累计参与人数、已记录费用和已结算活动数。", "選擇年份後可查看活動數、累計參與人數、已記錄費用與已結算活動數。", "연도를 선택하면 이벤트 수, 누적 참가 인원, 기록 비용과 정산 완료 수가 표시됩니다.", "Elige un año para ver eventos, participaciones, gastos registrados y eventos liquidados.", "Escolha um ano para ver eventos, participações, despesas registradas e eventos acertados."),
+                t("異なる通貨は設定した参考換算先で合計します。換算できない場合は現地金額だけを表示します。", "Different currencies are totaled in your reference currency. If conversion fails, local amounts remain visible.", "不同货币按设置的参考货币合计；换算失败时仍显示当地金额。", "不同貨幣依設定的參考貨幣合計；換算失敗時仍顯示當地金額。", "서로 다른 통화는 설정한 참고 통화로 합산하며, 환산 실패 시 현지 금액은 계속 표시됩니다.", "Las monedas se suman en tu moneda de referencia; si falla la conversión, se mantiene el importe local.", "As moedas são somadas na moeda de referência; se a conversão falhar, o valor local continua visível.")
+            ]
+        ),
+        Guide(
             id: "archive", symbol: "archivebox.fill",
             title: t("アーカイブ", "Archive", "归档", "封存", "보관", "Archivo", "Arquivo"),
             subtitle: t("終了したイベントを整理", "Store finished events", "整理已结束活动", "整理已結束活動", "끝난 이벤트 정리", "Organiza eventos terminados", "Organize eventos concluídos"),

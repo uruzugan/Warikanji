@@ -842,4 +842,82 @@ final class EventFoundationTests: XCTestCase {
         XCTAssertEqual(group.symbolName, "person.3.fill")
     }
 
+    func testAnnualSummaryFiltersAndTotalsWithoutMixingCurrencies() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try XCTUnwrap(TimeZone(secondsFromGMT: 0))
+        let firstId = UUID()
+        let secondId = UUID()
+        let first = Event(
+            title: "Dinner",
+            date: try XCTUnwrap(
+                calendar.date(from: DateComponents(year: 2025, month: 2, day: 1))
+            ),
+            currency: .jpy,
+            expectedParticipantCount: 2,
+            participants: [
+                EventParticipant(id: firstId, name: "A"),
+                EventParticipant(id: secondId, name: "B")
+            ],
+            expenses: [Expense(title: "Food", amount: 3_000)],
+            transfers: [
+                Transfer(
+                    fromParticipantId: firstId,
+                    toParticipantId: secondId,
+                    amount: 1_500,
+                    isPaid: true
+                )
+            ]
+        )
+        let second = Event(
+            title: "Trip",
+            date: try XCTUnwrap(
+                calendar.date(from: DateComponents(year: 2025, month: 8, day: 1))
+            ),
+            currency: .usd,
+            expectedParticipantCount: 3,
+            expenses: [Expense(title: "Hotel", amount: 12_500)]
+        )
+        let otherYear = Event(
+            title: "Old",
+            date: try XCTUnwrap(
+                calendar.date(from: DateComponents(year: 2024, month: 1, day: 1))
+            ),
+            currency: .jpy,
+            expenses: [Expense(title: "Old", amount: 999)]
+        )
+
+        let summary = EventAnnualSummary(
+            year: 2025,
+            events: [first, second, otherYear],
+            calendar: calendar
+        )
+
+        XCTAssertEqual(summary.eventCount, 2)
+        XCTAssertEqual(summary.participantCount, 5)
+        XCTAssertEqual(summary.eventsWithExpensesCount, 2)
+        XCTAssertEqual(summary.settledEventCount, 1)
+        XCTAssertEqual(summary.expenseTotals[.jpy], 3_000)
+        XCTAssertEqual(summary.expenseTotals[.usd], 12_500)
+    }
+
+    func testAnnualSummaryYearsIncludeCurrentYear() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try XCTUnwrap(TimeZone(secondsFromGMT: 0))
+        let eventDate = try XCTUnwrap(
+            calendar.date(from: DateComponents(year: 2023, month: 6, day: 1))
+        )
+        let now = try XCTUnwrap(
+            calendar.date(from: DateComponents(year: 2026, month: 1, day: 1))
+        )
+
+        XCTAssertEqual(
+            EventAnnualSummary.availableYears(
+                from: [Event(title: "Past", date: eventDate)],
+                calendar: calendar,
+                now: now
+            ),
+            [2026, 2023]
+        )
+    }
+
 }
