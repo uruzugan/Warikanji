@@ -86,6 +86,17 @@ struct HowToUseView: View {
             ]
         ),
         Guide(
+            id: "wrap-up", symbol: "text.book.closed.fill",
+            title: language.wrapUpText(.title),
+            subtitle: language.wrapUpText(.subtitle),
+            steps: [
+                t("イベント詳細の「終了まとめ・振り返り」で開催記録や残タスクを確認し、右上からメモを編集できます。", "Open Wrap-up & Reflection in the event details to review records and open tasks; edit notes at the top right.", "在活动详情的总结与回顾中查看记录和待办任务，并从右上角编辑笔记。", "在活動詳情的總結與回顧中查看記錄與待辦任務，並從右上角編輯筆記。", "이벤트 상세의 마무리·돌아보기에서 기록과 미완료 작업을 확인하고 오른쪽 위에서 메모를 편집하세요.", "Abre Resumen y reflexión en el evento para revisar registros y tareas; edita notas arriba a la derecha.", "Abra Resumo e reflexão no evento para revisar registros e tarefas; edite notas no canto superior direito."),
+                language.wrapUpText(.privateNotes),
+                language.wrapUpText(.lockedNotes),
+                t("お礼文は開催情報と一緒に共有できます。共有プレビューで送る内容を確認してください。", "Share your thank-you message with event details. Review the text in the sharing preview.", "感谢消息可与活动信息一起分享，请先预览内容。", "感謝訊息可與活動資訊一起分享，請先預覽內容。", "감사 메시지를 이벤트 정보와 함께 공유할 수 있습니다. 미리보기에서 내용을 확인하세요.", "Comparte el agradecimiento con los datos del evento. Revisa el texto en la vista previa.", "Compartilhe o agradecimento com os dados do evento. Confira o texto na prévia.")
+            ]
+        ),
+        Guide(
             id: "archive", symbol: "archivebox.fill",
             title: t("アーカイブ", "Archive", "归档", "封存", "보관", "Archivo", "Arquivo"),
             subtitle: t("終了したイベントを整理", "Store finished events", "整理已结束活动", "整理已結束活動", "끝난 이벤트 정리", "Organiza eventos terminados", "Organize eventos concluídos"),

@@ -114,5 +114,6 @@ final class CompatibilityTests: XCTestCase {
         XCTAssertTrue(planning.receptionPlan.entries.isEmpty)
         XCTAssertTrue(planning.preparationItems.isEmpty)
         XCTAssertTrue(planning.timelineEntries.isEmpty)
+        XCTAssertEqual(planning.retrospective, EventRetrospective())
     }
 }

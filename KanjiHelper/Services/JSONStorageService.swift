@@ -50,8 +50,10 @@ final class JSONStorageService {
 
     private let encoder: JSONEncoder
     private let decoder: JSONDecoder
+    private let directoryURL: URL
 
-    private init() {
+    init(directoryURL: URL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]) {
+        self.directoryURL = directoryURL
         encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         encoder.dateEncodingStrategy = .iso8601
@@ -108,11 +110,6 @@ final class JSONStorageService {
     }
 
     private func fileURL(for filename: String) -> URL {
-        FileManager.default
-            .urls(
-                for: .documentDirectory,
-                in: .userDomainMask
-            )[0]
-            .appendingPathComponent(filename)
+        directoryURL.appendingPathComponent(filename)
     }
 }

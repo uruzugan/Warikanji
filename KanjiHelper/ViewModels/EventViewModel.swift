@@ -6,7 +6,7 @@ import Combine
 final class EventViewModel: ObservableObject {
     @Published var events: [Event] = []
 
-    private let storage = JSONStorageService.shared
+    private let storage: JSONStorageService
     private var activeProfileId: UUID?
 
     private var storageFilename: String? {
@@ -14,7 +14,9 @@ final class EventViewModel: ObservableObject {
         return "events-\(activeProfileId.uuidString).json"
     }
 
-    init() {}
+    init(storage: JSONStorageService? = nil) {
+        self.storage = storage ?? .shared
+    }
 
     func switchProfile(to profileId: UUID) {
         activeProfileId = profileId

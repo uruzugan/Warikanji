@@ -321,13 +321,13 @@ struct EventDetailView: View {
                     .font(.subheadline.bold())
 
                 Text(t(
-                    "内容はロックされています。支払い状況のみ変更できます。",
-                    "Event data is locked. Only payment status can be changed.",
-                    "内容已锁定，仅可修改付款状态。",
-                    "內容已鎖定，僅可修改付款狀態。",
-                    "내용이 잠겨 있습니다. 결제 상태만 변경할 수 있습니다.",
-                    "El contenido está bloqueado. Solo pueden cambiarse los pagos.",
-                    "O conteúdo está bloqueado. Apenas os pagamentos podem ser alterados."
+                    "精算内容はロックされています。支払い状況と振り返りメモは更新できます。",
+                    "Settlement data is locked. Payment status and reflection notes can still be updated.",
+                    "结算内容已锁定，仍可更新付款状态和回顾笔记。",
+                    "結算內容已鎖定，仍可更新付款狀態與回顧筆記。",
+                    "정산 내용은 잠겨 있습니다. 결제 상태와 돌아보기 메모는 갱신할 수 있습니다.",
+                    "La liquidación está bloqueada. Puedes actualizar pagos y notas de reflexión.",
+                    "O acerto está bloqueado. Você pode atualizar pagamentos e notas de reflexão."
                 ))
                 .font(.caption)
                 .foregroundStyle(.secondary)

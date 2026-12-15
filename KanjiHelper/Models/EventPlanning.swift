@@ -214,6 +214,7 @@ struct EventPlanningState: Codable, Equatable {
     var meetingPlan: EventMeetingPlan
     var seatingPlan: EventSeatingPlan
     var receptionPlan: EventReceptionPlan
+    var retrospective: EventRetrospective
     var parts: [EventPart]
     var participantResponses: [ParticipantResponse]
     var tasks: [EventTask]
@@ -232,6 +233,7 @@ struct EventPlanningState: Codable, Equatable {
         meetingPlan: EventMeetingPlan = EventMeetingPlan(),
         seatingPlan: EventSeatingPlan = EventSeatingPlan(),
         receptionPlan: EventReceptionPlan = EventReceptionPlan(),
+        retrospective: EventRetrospective = EventRetrospective(),
         parts: [EventPart] = [],
         participantResponses: [ParticipantResponse] = [],
         tasks: [EventTask] = [],
@@ -249,6 +251,7 @@ struct EventPlanningState: Codable, Equatable {
         self.meetingPlan = meetingPlan
         self.seatingPlan = seatingPlan
         self.receptionPlan = receptionPlan
+        self.retrospective = retrospective
         self.parts = parts
         self.participantResponses = participantResponses
         self.tasks = tasks
@@ -259,7 +262,7 @@ struct EventPlanningState: Codable, Equatable {
 
     private enum CodingKeys: String, CodingKey {
         case formatVersion, features, access, schedulePoll, venuePlanning, budgetPlan
-        case firstDrinkPlan, meetingPlan, seatingPlan, receptionPlan
+        case firstDrinkPlan, meetingPlan, seatingPlan, receptionPlan, retrospective
         case parts, participantResponses
         case tasks, preparationItems, timelineEntries
         case activity
@@ -304,6 +307,10 @@ struct EventPlanningState: Codable, Equatable {
             EventReceptionPlan.self,
             forKey: .receptionPlan
         ) ?? EventReceptionPlan()
+        retrospective = try container.decodeIfPresent(
+            EventRetrospective.self,
+            forKey: .retrospective
+        ) ?? EventRetrospective()
         parts = try container.decodeIfPresent([EventPart].self, forKey: .parts) ?? []
         participantResponses = try container.decodeIfPresent(
             [ParticipantResponse].self,

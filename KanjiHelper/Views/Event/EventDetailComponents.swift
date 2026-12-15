@@ -758,6 +758,20 @@ struct EventDetailMenu: View {
                 .buttonStyle(.plain)
             }
 
+            if event.planning.features.contains(.postEventSummary) {
+                NavigationLink {
+                    EventWrapUpView(eventId: eventId)
+                } label: {
+                    card(
+                        language.wrapUpText(.title),
+                        language.wrapUpText(.subtitle),
+                        "text.book.closed.fill",
+                        AppTheme.primary
+                    )
+                }
+                .buttonStyle(.plain)
+            }
+
             if event.planning.features.contains(.budget) {
                 NavigationLink {
                     EventBudgetView(eventId: eventId)
